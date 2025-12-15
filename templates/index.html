@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>To Do App</title>
+    </head>
+<body>
+
+    <div class="container">
+        
+        <h1>{{ today }}のTo Do</h1>
+
+        <form action="/add" method="POST">
+            <input type="text" name="content" placeholder="新しいタスクを入力..." required>
+            <button type="submit" class="add-btn">追加</button>
+        </form>
+
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <a href="/toggle/{{ task.id }}" class="check-btn">
+                    {% if task.done %}✅{% else %}⬜{% endif %}
+                </a>
+                
+                <span class="{% if task.done %}done-task{% endif %} task-text">
+                    {{ task.title }}
+                </span>
+
+                <a href="/delete/{{ task.id }}" class="delete-btn">削除</a>
+            </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+    </body>
+</html>
+
+<style>
+    /* 1. 全体の設定：背景を優雅なグレーにする */
+    body {
+        background-color: #f0f2f5; /* 薄いグレーの背景 */
+        font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+        color: #333;
+        display: flex;
+        justify-content: center; /* 画面の真ん中に寄せる */
+        min-height: 100vh; /* 画面の高さいっぱいに広げる */
+        margin: 0;
+        padding-top: 50px; /* 上に少し隙間を空ける */
+    }
+
+    /* 2. アプリの箱（カード）：白くて影があり、浮いているように見せる */
+    .container {
+        background-color: white;
+        width: 100%;
+        max-width: 500px; /* 幅が広がりすぎないように制限 */
+        padding: 30px;
+        border-radius: 15px; /* 角を丸くする */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* ふわっとした影 */
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        font-size: 24px;
+    }
+
+    /* 3. 入力エリア：横並びにしてきれいに整える */
+    form {
+        display: flex; /* 横並びにする魔法 */
+        gap: 10px;     /* 入力欄とボタンの隙間 */
+        margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+        flex-grow: 1; /* 空いているスペースいっぱいに広げる */
+        padding: 12px 15px;
+        border: 2px solid #eee;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none; /* クリックした時の青い枠を消す */
+        transition: border-color 0.3s; /* 色が変わる時にアニメーションする */
+    }
+
+    input[type="text"]:focus {
+        border-color: #4CAF50; /* 入力中は緑の枠にする */
+    }
+
+    /* 4. 追加ボタンのデザイン */
+    .add-btn {
+        background-color: #4CAF50; /* メインカラー（緑） */
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .add-btn:hover {
+        background-color: #45a049; /* マウスを乗せたら少し濃く */
+    }
+
+    /* 5. タスクリストのデザイン */
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #fff;
+        border-bottom: 1px solid #f0f0f0; /* 下線だけ引くスタイル */
+        padding: 15px 10px;
+        transition: background-color 0.2s;
+    }
+
+    li:hover {
+        background-color: #fafafa; /* マウスを乗せると少し色が変わる */
+    }
+
+    .task-text {
+        flex-grow: 1;
+        margin-left: 15px;
+        font-size: 18px;
+    }
+
+    /* 完了したタスク */
+    .done-task {
+        text-decoration: line-through;
+        color: #aaa;
+    }
+
+    /* 6. 削除ボタン：控えめにする */
+    .delete-btn {
+        color: #ff6b6b; /* 赤っぽい色 */
+        font-size: 14px;
+        padding: 5px 10px;
+        border: 1px solid #ff6b6b;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+    .delete-btn:hover {
+        background-color: #ff6b6b;
+        color: white;
+    }
+    
+    /* リンクの下線を消す */
+    a { text-decoration: none; }
+</style>
